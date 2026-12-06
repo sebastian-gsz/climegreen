@@ -1,0 +1,60 @@
+{
+  "appwrite": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/appwrite.svg",
+    "file": "appwrite.svg",
+    "bytes": 4693
+  },
+  "flask": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/flask-light.svg",
+    "file": "flask.svg",
+    "bytes": 12348,
+    "dark_file": "flask_dark.svg",
+    "dark_url": "https://svgl.app/library/flask-dark.svg"
+  },
+  "cloudflare": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/cloudflare.svg",
+    "file": "cloudflare.svg",
+    "bytes": 1473
+  },
+  "github": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/github_light.svg",
+    "file": "github.svg",
+    "bytes": 997,
+    "dark_file": "github_dark.svg",
+    "dark_url": "https://svgl.app/library/github_dark.svg"
+  },
+  "python": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/python.svg",
+    "file": "python.svg",
+    "bytes": 1126
+  },
+  "pytest": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pytest/pytest-original.svg",
+    "file": "pytest.svg",
+    "bytes": 689
+  },
+  "db": {
+    "source": "lucide",
+    "url": "https://cdn.jsdelivr.net/npm/lucide-static/icons/database.svg",
+    "file": "db.svg",
+    "bytes": 403
+  },
+  "jsonfile": {
+    "source": "lucide",
+    "url": "https://cdn.jsdelivr.net/npm/lucide-static/icons/file-json.svg",
+    "file": "jsonfile.svg",
+    "bytes": 616
+  },
+  "user": {
+    "source": "lucide",
+    "url": "https://cdn.jsdelivr.net/npm/lucide-static/icons/user.svg",
+    "file": "user.svg",
+    "bytes": 371
+  }
+}

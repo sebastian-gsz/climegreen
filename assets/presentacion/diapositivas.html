@@ -1,0 +1,322 @@
+<!-- ═══════ 1 · PORTADA ═══════ -->
+<section class="slide dark slide--cover">
+  <div class="cover-body">
+    <div class="label muted" data-anim="fade-in" data-delay="0">
+      Proyecto de equipo · 5 personas · Diciembre 2026
+    </div>
+    <div class="rule" data-anim="reveal-right" data-delay="1"></div>
+    <h1 class="display" data-anim="fade-up" data-delay="2">
+      ClimeGreen<br /><em>Arquitectura y despliegue</em>
+    </h1>
+    <p class="lead" style="font-style: italic; font-family: var(--f-heading); max-width: 52%; color: var(--c-fg-2);"
+      data-anim="fade-up" data-delay="3">
+      Cómo se construye el sistema, cómo se publica su interfaz web en Appwrite
+      y cómo llegan los cambios de Git a producción.
+    </p>
+    <div class="cover-meta" data-anim="fade-in" data-delay="4">
+      <span class="label muted">J. Sebastian Gómez S.</span>
+      <span class="label muted">climegreen.luxsovereign.tech</span>
+    </div>
+  </div>
+  <aside class="notes">
+    Presento ClimeGreen: qué hace el sistema, cómo está repartido el código en el
+    equipo y cómo lo publicamos en la nube. Al final enseño la aplicación funcionando en su URL.
+  </aside>
+</section>
+
+<!-- ═══════ 2 · CAPÍTULO ═══════ -->
+<section class="slide dark slide--chapter">
+  <div class="chapter-num" data-anim="fade-in" data-delay="0">01 · El sistema</div>
+  <div class="chapter-rule" data-anim="reveal-right" data-delay="1"></div>
+  <h1 class="h1" style="max-width: 62%; margin-bottom: var(--gap-md)" data-anim="fade-up" data-delay="2">
+    Un sistema para <em>medir</em> el clima de la ciudad
+  </h1>
+  <p class="lead muted" style="max-width: 50%" data-anim="fade-up" data-delay="3">
+    Qué problema resuelve ClimeGreen y qué piezas lo componen.
+  </p>
+  <aside class="notes">Primero el contexto: qué es el sistema y de qué módulos se compone.</aside>
+</section>
+
+<!-- ═══════ 3 · QUÉ ES ═══════ -->
+<section class="slide dark slide--statement">
+  <div class="slide-chrome">
+    <span class="label muted" data-anim="fade-in" data-delay="0">ClimeGreen</span>
+    <span class="label muted" data-anim="fade-in" data-delay="0">03</span>
+  </div>
+  <div class="slide-body">
+    <div class="statement-body">
+      <div class="kicker" data-anim="fade-in" data-delay="1">Monitorización climática urbana</div>
+      <div class="rule" data-anim="reveal-right" data-delay="2"></div>
+      <h1 class="h1" style="max-width: 68%" data-anim="fade-up" data-delay="3">
+        Los técnicos registran mediciones y el sistema las
+        <em>valida, guarda y evalúa</em> contra umbrales de alerta.
+      </h1>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span class="label muted"></span>
+    <span class="label muted">03 / 11</span>
+  </div>
+  <aside class="notes">
+    ClimeGreen es una aplicación para el Departamento de Resiliencia Urbana y Smart City.
+    Un técnico introduce fecha, zona, temperatura, humedad, viento y lluvia. El sistema
+    rechaza datos fuera de rango, impide duplicados por fecha y zona, guarda el registro
+    y avisa cuando se superan los umbrales de alerta amarilla o roja.
+  </aside>
+</section>
+
+<!-- ═══════ 4 · MÓDULOS ═══════ -->
+<section class="slide light slide--list">
+  <div class="slide-chrome">
+    <span class="label" style="color: var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">Código · Módulos</span>
+    <span class="label" style="color: var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">04</span>
+  </div>
+  <div class="slide-body">
+    <div class="list-head" data-anim="fade-up" data-delay="1">
+      <div class="kicker">Reparto del equipo</div>
+      <h2 class="h2">Módulos base y <em>la interfaz web</em></h2>
+      <p class="body" style="color: var(--c-fg-light-2)">
+        Cada persona es responsable de un archivo dentro de <span style="font-family: var(--f-mono)">src/climegreen/</span>.
+      </p>
+    </div>
+    <ul class="bullet-list" data-anim="fade-up" data-delay="2">
+      <li><span><strong>validations.py</strong> — fechas, texto y rangos numéricos</span></li>
+      <li><span><strong>storage.py</strong> — persistencia en JSON, filtros y duplicados</span></li>
+      <li><span><strong>alerts.py</strong> — umbrales de alerta y registro de eventos</span></li>
+      <li><span><strong>cli.py, gui.py y tests/</strong> — interfaces y pruebas</span></li>
+      <li><span><strong>web.py y despliegue</strong> — interfaz web, Appwrite y dominio</span></li>
+    </ul>
+  </div>
+  <div class="slide-foot">
+    <span class="label" style="color: var(--c-fg-light-2)"></span>
+    <span class="label" style="color: var(--c-fg-light-2)">04 / 11</span>
+  </div>
+  <aside class="notes">
+    El reparto está pensado para que cada persona pueda explicar su parte. Yo me encargo de la
+    interfaz web y de todo lo relacionado con el despliegue.
+  </aside>
+</section>
+
+<!-- ═══════ 5 · CAPÍTULO ═══════ -->
+<section class="slide dark slide--chapter">
+  <div class="chapter-num" data-anim="fade-in" data-delay="0">02 · Publicación</div>
+  <div class="chapter-rule" data-anim="reveal-right" data-delay="1"></div>
+  <h1 class="h1" style="max-width: 62%; margin-bottom: var(--gap-md)" data-anim="fade-up" data-delay="2">
+    De la consola al <em>navegador</em>
+  </h1>
+  <p class="lead muted" style="max-width: 50%" data-anim="fade-up" data-delay="3">
+    La interfaz web se publica en Appwrite, con las mediciones en una tabla.
+  </p>
+  <aside class="notes">Ahora la parte central: cómo publicamos la aplicación para que cualquiera la abra en un navegador.</aside>
+</section>
+
+<!-- ═══════ 6 · APPWRITE VS JSON ═══════ -->
+<section class="slide dark slide--compare">
+  <div class="slide-chrome">
+    <span class="label muted" data-anim="fade-in" data-delay="0">En local · En la nube</span>
+    <span class="label muted" data-anim="fade-in" data-delay="0">06</span>
+  </div>
+  <div class="slide-body">
+    <div class="compare-panel left" data-anim="fade-up" data-delay="1">
+      <div class="compare-label">En local</div>
+      <h3 class="h3">Un archivo JSON</h3>
+      <p class="lead" style="color: var(--c-fg-2)">
+        La app de escritorio y la interfaz web guardan cada medición en <span style="font-family: var(--f-mono)">datos.json</span>.
+      </p>
+      <ul class="bullet-list" style="font-size: var(--sz-body)">
+        <li><span>Funciona sin conexión ni cuenta</span></li>
+        <li><span>El sistema de archivos se puede escribir</span></li>
+      </ul>
+    </div>
+    <div class="compare-panel right" data-anim="fade-up" data-delay="2">
+      <div class="compare-label after">En Appwrite</div>
+      <h3 class="h3">Una tabla de <em>TablesDB</em></h3>
+      <p class="lead" style="color: var(--c-fg-2)">
+        Una Function tiene el sistema de archivos en solo lectura, así que las mediciones van a la tabla <span style="font-family: var(--f-mono)">mediciones</span>.
+      </p>
+      <ul class="bullet-list" style="font-size: var(--sz-body)">
+        <li><span>Los datos sobreviven a cada despliegue</span></li>
+        <li><span>Clave de API propia para cada ejecución</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span class="label muted"></span>
+    <span class="label muted">06 / 11</span>
+  </div>
+  <aside class="notes">
+    Aquí está el problema técnico más importante. En local, guardar en un JSON funciona. En Appwrite no,
+    porque la Function no puede escribir archivos. La solución es guardar en una tabla, usando una clave
+    de API que Appwrite genera y cambia en cada ejecución.
+  </aside>
+</section>
+
+<!-- ═══════ 7 · DECISIONES ═══════ -->
+<section class="slide light slide--split">
+  <div class="slide-chrome">
+    <span class="label" style="color: var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">Diseño · Decisiones</span>
+    <span class="label" style="color: var(--c-fg-light-2)" data-anim="fade-in" data-delay="0">07</span>
+  </div>
+  <div class="slide-body">
+    <div class="split-text" data-anim="fade-up" data-delay="1">
+      <div class="kicker">Archivos nuevos</div>
+      <h2 class="h2">Sin tocar el código de los demás</h2>
+      <p class="lead" style="color: var(--c-fg-light-2)">
+        El despliegue vive en archivos propios; los módulos del equipo no cambian.
+      </p>
+      <ul class="bullet-list" style="font-size: var(--sz-body)">
+        <li><span><strong>appwrite.py</strong> traduce cada petición HTTP a la app Flask</span></li>
+        <li><span><strong>appwrite_storage.py</strong> ofrece las mismas funciones que storage.py, sobre la tabla</span></li>
+        <li><span><strong>appwrite.json</strong> guarda la configuración de la Function</span></li>
+      </ul>
+    </div>
+    <div class="split-image" data-anim="fade-in" data-delay="3"
+      style="display: flex; flex-direction: column; gap: var(--gap-sm); justify-content: center;">
+      <pre style="margin: 0; padding: var(--gap-md); background: var(--c-bg-light-alt); border: 1px solid var(--c-border-light); border-radius: 6px; font-family: var(--f-mono); font-size: 20px; line-height: 1.7; color: var(--c-fg-light); white-space: pre;">src/climegreen/
+├── web.py              sin cambios
+├── storage.py          sin cambios
+├── appwrite.py         nuevo
+└── appwrite_storage.py nuevo</pre>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span class="label" style="color: var(--c-fg-light-2)"></span>
+    <span class="label" style="color: var(--c-fg-light-2)">07 / 11</span>
+  </div>
+  <aside class="notes">
+    Como cada compañero explica su módulo, no modificamos su código. Añadimos archivos nuevos que se
+    conectan con los existentes. En local, sin las variables de entorno de Appwrite, la aplicación sigue
+    usando el JSON como siempre.
+  </aside>
+</section>
+
+<!-- ═══════ 8 · DIAGRAMA ═══════ -->
+<section class="slide dark slide--split">
+  <div class="slide-chrome">
+    <span class="label muted" data-anim="fade-in" data-delay="0">Arquitectura</span>
+    <span class="label muted" data-anim="fade-in" data-delay="0">08</span>
+  </div>
+  <div class="slide-body" style="display: flex; flex-direction: column; justify-content: center; gap: var(--gap-sm);">
+    <h2 class="h2" data-anim="fade-up" data-delay="0">
+      Del navegador a la tabla en <em>tres saltos</em>
+    </h2>
+    <div data-anim="fade-in" data-delay="1" style="display: flex; justify-content: center;">
+      <img src="%%DIAGRAMA%%" alt="Diagrama: técnico, Cloudflare, Appwrite Function, tabla mediciones, GitHub y desarrollo local"
+        style="max-width: 100%; max-height: 66vh; border: 1px solid var(--c-border); border-radius: 8px;" />
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span class="label muted"></span>
+    <span class="label muted">08 / 11</span>
+  </div>
+  <aside class="notes">
+    Leo el diagrama de izquierda a derecha. El técnico abre el dominio; Cloudflare resuelve el nombre
+    y lo envía a Appwrite; allí la Function ejecuta la app Flask y guarda las mediciones en la tabla.
+    Abajo, en punteado, está el desarrollo: el repositorio en GitHub y el entorno local con Python y pytest.
+  </aside>
+</section>
+
+<!-- ═══════ 9 · FLUJO DE TRABAJO ═══════ -->
+<section class="slide slide--diagram light">
+  <header class="slide-chrome">
+    <span class="label muted" data-anim="fade-in" data-delay="0">Git · Flujo de trabajo</span>
+    <span class="label muted" data-anim="fade-in" data-delay="0">09</span>
+  </header>
+  <div class="slide-body">
+    <h2 class="h2" data-anim="fade-up" data-delay="0">
+      Del PR a producción, <em>paso a paso</em>
+    </h2>
+    <div class="flow" data-anim="fade-up" data-delay="1">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-title">Rama de trabajo</div>
+        <div class="flow-desc">Cada persona desarrolla en <span style="font-family: var(--f-mono)">feature/*</span>.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-title">features</div>
+        <div class="flow-desc">Pull request con revisión de otra persona del equipo.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-title">develop</div>
+        <div class="flow-desc">Se integra lo que ya está probado en conjunto.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-title">Despliegue</div>
+        <div class="flow-desc">Appwrite compila el commit y lo deja activo.</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span class="label muted">Rulesets de GitHub activos</span>
+    <span class="label muted">09 / 11</span>
+  </footer>
+  <aside class="notes">
+    Trabajamos con ramas: una rama por persona, que se fusiona en features mediante un pull request
+    con revisión, y de ahí a develop. El repositorio tiene reglas que impiden fusionar sin esa revisión.
+    El despliegue en Appwrite se hace a partir de lo que hay en features.
+  </aside>
+</section>
+
+<!-- ═══════ 10 · RESULTADOS ═══════ -->
+<section class="slide dark slide--stats">
+  <div class="slide-chrome">
+    <span class="label muted" data-anim="fade-in" data-delay="0">Resultados</span>
+    <span class="label muted" data-anim="fade-in" data-delay="0">10</span>
+  </div>
+  <div class="slide-body">
+    <h2 class="h2" data-anim="fade-up" data-delay="1">
+      Qué hay <em>funcionando</em> hoy
+    </h2>
+    <div class="stats-grid" data-anim="fade-up" data-delay="2">
+      <div class="stat-card">
+        <div class="stat-value">1.825</div>
+        <div class="stat-label">Mediciones del año 2025 cargadas en la tabla, cinco zonas de Madrid</div>
+        <div class="stat-note">Probado en Appwrite</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">42</div>
+        <div class="stat-label">Pruebas automáticas con pytest, incluidas las del adaptador y del almacenamiento</div>
+        <div class="stat-note">pytest</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Líneas cambiadas en los módulos de validaciones, almacenamiento y alertas</div>
+        <div class="stat-note">Comparado con features</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span class="label muted"></span>
+    <span class="label muted">10 / 11</span>
+  </div>
+  <aside class="notes">
+    El estado actual: la tabla tiene los 1.825 registros del dataset, la suite de pruebas pasa al completo
+    y ningún módulo de los compañeros se ha modificado.
+  </aside>
+</section>
+
+<!-- ═══════ 11 · CIERRE ═══════ -->
+<section class="slide dark slide--end">
+  <div class="kicker" data-anim="fade-in" data-delay="0">ClimeGreen</div>
+  <div class="rule" data-anim="reveal-right" data-delay="1"></div>
+  <h1 class="h1" style="max-width: 55%" data-anim="fade-up" data-delay="2">
+    La aplicación ya está <em>en línea</em>
+  </h1>
+  <p class="lead muted" style="max-width: 42%" data-anim="fade-up" data-delay="3">
+    climegreen.luxsovereign.tech
+  </p>
+  <p class="body" style="max-width: 55%; margin-top: var(--gap-md); color: var(--c-fg-2)" data-anim="fade-up" data-delay="4">
+    Pendiente: el pull request de <span style="font-family: var(--f-mono)">features</span> a
+    <span style="font-family: var(--f-mono)">develop</span> espera la revisión de un compañero.
+  </p>
+  <aside class="notes">
+    Cierro enseñando la aplicación en directo: el formulario, la tabla de mediciones y la exportación a CSV.
+    Menciono lo que queda por hacer.
+  </aside>
+</section>
